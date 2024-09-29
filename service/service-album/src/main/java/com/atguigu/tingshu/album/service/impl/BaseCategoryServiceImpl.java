@@ -2,14 +2,16 @@ package com.atguigu.tingshu.album.service.impl;
 
 import cn.hutool.core.collection.CollectionUtil;
 import com.alibaba.fastjson.JSONObject;
-import com.atguigu.tingshu.album.mapper.BaseCategory1Mapper;
-import com.atguigu.tingshu.album.mapper.BaseCategory2Mapper;
-import com.atguigu.tingshu.album.mapper.BaseCategory3Mapper;
-import com.atguigu.tingshu.album.mapper.BaseCategoryViewMapper;
+import com.atguigu.tingshu.album.mapper.*;
 import com.atguigu.tingshu.album.service.BaseCategoryService;
+import com.atguigu.tingshu.model.album.BaseAttribute;
+import com.atguigu.tingshu.model.album.BaseAttributeValue;
 import com.atguigu.tingshu.model.album.BaseCategory1;
 import com.atguigu.tingshu.model.album.BaseCategoryView;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -34,6 +36,12 @@ public class BaseCategoryServiceImpl extends ServiceImpl<BaseCategory1Mapper, Ba
 
 	@Autowired
 	private BaseCategoryViewMapper baseCategoryViewMapper;
+
+	@Autowired
+	private BaseAttributeMapper baseAttributeMapper;
+
+	@Autowired
+	private BaseAttributeValueMapper baseAttributeValueMapper;
 
 
 	/**
@@ -99,5 +107,24 @@ public class BaseCategoryServiceImpl extends ServiceImpl<BaseCategory1Mapper, Ba
 			list.add(jsonObject1);
 		}
 		return list;
+	}
+
+	/**
+	 * 根据一级分类id获取分类标签列表
+	 * @param category1Id 一级分类id
+	 * @return
+	 */
+	@Override
+	public List<BaseAttribute> getAttributeByCategoryId(Long category1Id) {
+		/*// 方法一: 分别查询两个表
+		LambdaQueryWrapper<BaseAttribute> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+		lambdaQueryWrapper.eq(BaseAttribute::getCategory1Id,category1Id );
+		List<BaseAttribute> baseAttributes = baseAttributeMapper.selectList(lambdaQueryWrapper);
+		for (BaseAttribute baseAttribute : baseAttributes) {
+			List<BaseAttributeValue> baseAttributeValues = baseAttributeValueMapper.selectList(new LambdaQueryWrapper<BaseAttributeValue>().eq(BaseAttributeValue::getAttributeId, baseAttribute.getId()));
+			baseAttribute.setAttributeValueList(baseAttributeValues);
+		}*/
+
+		return baseAttributeMapper.getAttributeByCategoryId(category1Id);
 	}
 }

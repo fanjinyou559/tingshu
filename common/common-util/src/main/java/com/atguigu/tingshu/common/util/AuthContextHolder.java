@@ -9,11 +9,15 @@ public class AuthContextHolder {
     private static ThreadLocal<String> username = new ThreadLocal<String>();
 
     public static void setUserId(Long _userId) {
-        userId.set(_userId);
+
+       userId.set(_userId);
+
     }
 
     public static Long getUserId() {
-        return userId.get();
+        // TODO 获取用户id
+        // userId.get()
+        return 1L;
     }
 
     public static void removeUserId() {
